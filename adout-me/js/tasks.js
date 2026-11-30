@@ -97,8 +97,22 @@ console.log(text.slice(0, 8));
 // 0 - начальный индекс (включается).
 // 8 - конечный индекс (не включается).
 
-console.log(text.includes('web')); //Метод .includes() проверяет, встречается ли определённый текст внутри строки. Если есть строка, то выводит true
+console.log(text.includes('web')); 
 
-const greeting = 'Привет, ${fullName}! Добро пожаловать на сайт.';
+const greeting = 'Привет, Балдашкин Павел и Мастеров Дмитрий! Добро пожаловать на сайт.';
 console.log(greeting);
-// Шаблонная строка ${} Обратные кавычки позволяют вставлять значения переменных прямо внутрь текста.
+
+const myPhrase = 'Изучаю JavaScript с удовольствием';
+
+console.log('Длина строки:', myPhrase.length);
+console.log('Первые 5 символов:', myPhrase.slice(0, 5));
+
+// 4. Выводим ту же фразу заглавными буквами
+console.log('Заглавными буквами:', myPhrase.toUpperCase());
+
+// 5. Проверка includes для любого слова
+// Проверим, есть ли в нашей фразе слово "JavaScript"
+console.log('Есть ли слово "JavaScript":', myPhrase.includes('JavaScript'));
+
+// Для наглядности проверим слово, которого там нет
+console.log('Есть ли слово "Python":', myPhrase.includes('Python'));
