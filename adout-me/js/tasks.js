@@ -190,7 +190,10 @@ switch (dayNumber) {
 
 console.log(`День ${dayNumber}: ${dayName}`);
 
-const isWeekend = dayNumber === 6 || dayNumber === 7; // проверка на выходной день
+const isWorkday = dayNumber >= 1 && dayNumber <= 5;
+console.log('Рабочий день:', isWorkday);
+
+const isWeekend = dayNumber === 6 || dayNumber === 7;
 console.log('Выходной:', isWeekend);
 // Задача 8. Циклы
 // Цикл состоит из трёх частей:
