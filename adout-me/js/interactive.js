@@ -80,9 +80,7 @@ const images = [
 
 let currentSlide = 0;
 
-const sliderImage = document.querySelector('#slider-image');
-const slideNumber = document.querySelector('#slide-number');
-const nextBtn = document.querySelector('#next-slide');
+const sliderImg = document.querySelector('#slider-img');
 const prevBtn = document.querySelector('#prev-slide');
 
 function showSlide() {
