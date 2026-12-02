@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Самостоятельная работа DOM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 40px;
+        }
+
+ 
+        .course-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 2px solid #2f6fed;
+            border-radius: 10px;
+            padding: 20px 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .course-card h2 {
+            margin-top: 0;
+            color: #2f6fed;
+            font-size: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .info-item span {
+            font-weight: bold;
+            color: #111;
+        }
+
+        .status-success {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #e6ffe6;
+            color: #008000;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid #008000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center;">Главная страница</h1>
+    <p style="text-align: center;">Основной контент страницы находится здесь.</p>
+
+    <div id="course-info-block" class="course-card">
+        <li><a href="dom-lab.html"><h2>Информация о курсе</h2></a></li>
+        <div class="info-item">Дисциплина: <span id="discipline-val"></span></div>
+        <div class="info-item">Студент: <span id="student-val"></span></div>
+        <div class="info-item">Группа: <span id="group-val"></span></div>
+        <div class="info-item">Количество изученных тем: <span id="topics-val"></span></div>
+        
+        <div id="status-message"></div>
+    </div>
+
+    <script>
+
+        const courseData = {
+            discipline: 'JavaScript и DOM',
+            student: 'Балдашкин Павел',       
+            topicsCount: 12
+        };
+
+        document.getElementById('discipline-val').textContent = courseData.discipline;
+        document.getElementById('student-val').textContent = courseData.student;
+        document.getElementById('group-val').textContent = courseData.group;
+        document.getElementById('topics-val').textContent = courseData.topicsCount;
+
+        const statusEl = document.getElementById('status-message');
+        
+        statusEl.textContent = 'Практическая работа завершена';
+        
+        statusEl.classList.add('status-success');
+    </script>
+
+</body>
+</html>
