@@ -36,11 +36,11 @@ addTaskBtn.addEventListener('click', function () {
   li.textContent = taskText + ' ';
 
   const doneBtn = document.createElement('button');
-  doneBtn.textContent = 'Выполнено';
+doneBtn.textContent = 'Выполнено';
 
-  doneBtn.addEventListener('click', function () {
-    li.classList.toggle('completed');
-  });
+doneBtn.addEventListener('click', function () {
+  li.remove(); 
+});
 
   const deleteBtn = document.createElement('button');
   deleteBtn.textContent = 'Удалить';
@@ -58,53 +58,51 @@ addTaskBtn.addEventListener('click', function () {
 
 
 // Задача 3. Аккордеон
-
 const questions = document.querySelectorAll('.question');
 
 for (const question of questions) {
   question.addEventListener('click', function () {
+
     const answer = question.nextElementSibling;
+    
+
     answer.classList.toggle('open');
   });
 }
 
-
 // Задача 4. Слайдер
-
 const images = [
-  'https://picsum.photos/seed/web1/400/250',
-  'https://picsum.photos/seed/web2/400/250',
-  'https://picsum.photos/seed/web3/400/250',
-  'https://picsum.photos/seed/web4/400/250'
+  'slider.jpg',
+  'sid.jpg'
 ];
 
 let currentSlide = 0;
 
-const sliderImg = document.querySelector('#slider-img');
+const sliderImg = document.querySelector('#slider-img'); 
+const nextBtn = document.querySelector('#next-slide');  
 const prevBtn = document.querySelector('#prev-slide');
+const slideNumber = document.querySelector('#slide-number'); 
 
 function showSlide() {
-  sliderImage.src = images[currentSlide];
+  sliderImg.src = images[currentSlide]; 
+
   slideNumber.textContent = `Слайд ${currentSlide + 1} из ${images.length}`;
 }
 
 nextBtn.addEventListener('click', function () {
   currentSlide++;
-
   if (currentSlide >= images.length) {
     currentSlide = 0;
   }
-
   showSlide();
 });
 
+
 prevBtn.addEventListener('click', function () {
   currentSlide--;
-
   if (currentSlide < 0) {
     currentSlide = images.length - 1;
   }
-
   showSlide();
 });
 
