@@ -36,11 +36,11 @@ addTaskBtn.addEventListener('click', function () {
   li.textContent = taskText + ' ';
 
   const doneBtn = document.createElement('button');
-doneBtn.textContent = 'Выполнено';
+  doneBtn.textContent = 'Выполнено';
 
-doneBtn.addEventListener('click', function () {
-  li.remove(); 
-});
+  doneBtn.addEventListener('click', function () {
+    li.classList.toggle('completed');; 
+  });
 
   const deleteBtn = document.createElement('button');
   deleteBtn.textContent = 'Удалить';
@@ -73,7 +73,9 @@ for (const question of questions) {
 // Задача 4. Слайдер
 const images = [
   'slider.jpg',
-  'sid.jpg'
+  'sid.jpg',
+  'Svet.jpg',
+  'Lisiy.jpg'
 ];
 
 let currentSlide = 0;

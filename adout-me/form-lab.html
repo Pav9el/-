@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проверка формы</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/form.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      background: #f5f5f5;
+      color: #222;
+      transition: 0.3s;
+    }
+    body.dark {
+      background: #222;
+      color: #f5f5f5;
+    }
+    form, .settings {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    }
+    body.dark form, body.dark .settings {
+      background: #333;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+    }
+    input, button {
+      font-size: 16px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+    }
+    button {
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    #result, #saved-result, #group-result, #settings-result {
+      min-height: 24px;
+      margin-top: 10px;
+    }
+    .error { color: #c62828; }
+    .success { color: #2e7d32; }
+    body.dark .error { color: #ff8a80; }
+    body.dark .success { color: #80cbc4; }
+  </style>
+  <header>
+    <nav>
+       <ul>
+          <li><a href="index.html">Обо мне</a></li>
+          <li><a href="hobby.html">Мои увлечения</a></li>
+          <li><a href="college.html">Мой колледж</a></li>
+          <li><a href="season.html">Любимое время года</a></li>
+          <li><a href="schedule.html">Расписание</a></li>
+          <li><a href="application.html">Учебнаяя заявка</a></li>
+          <li><a href="club.html">Клуб</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="flex-lab.html">Flexbox</a></li>
+          <li><a href="grid-lab.html" aria-current="page">CSS Grid</a></li>
+          <li><a href="position-lab.html" aria-current="page">Позиционирования</a></li>
+          <li><a href="responsive-lab.html">Лаборатория адаптивности</a></li>
+          <li><a href="form-style-lab.html">Заявка на учебный интенсив</a></li>
+          <li><a href="project.html">Итоговый учебный проект</a></li>
+          <li><a href="dom-lab.html">Лаборатория DOM</a></li>
+          <li><a href="events-lab.html">JavaScript: события и интерактивность</a></li>
+          <li><a href="interactive-lab.html">Практика JavaScript</a></li>
+          <li><a href="form-lab.html">Проверка формы</a></li>
+       </ul>
+    </nav>
+ </header>
+</head>
+<body>
+
+  <h1>Регистрация студента</h1>
+
+  <form id="registration-form" novalidate>
+    <label for="student-name">Имя</label>
+    <input type="text" id="student-name">
+
+    <label for="student-email">Email</label>
+    <input type="email" id="student-email">
+
+    <label for="student-password">Пароль</label>
+    <input type="password" id="student-password">
+
+    <button type="submit">Проверить данные</button>
+  </form>
+
+  <p id="result"></p>
+
+  <div class="settings">
+    <h2>Настройки пользователя</h2>
+
+    <button id="save-name">Сохранить имя</button>
+    <button id="show-name">Показать имя</button>
+    <button id="delete-name">Удалить имя</button>
+
+    <p id="saved-result"></p>
+
+    <h2>Название группы</h2>
+    <input type="text" id="student-group" placeholder="Например, ИС-2к-25">
+    <button id="save-group">Сохранить группу</button>
+    <button id="show-group">Показать группу</button>
+    <p id="group-result"></p>
+
+    <h2>Тема оформления</h2>
+    <button id="theme-btn">Переключить тему</button>
+    <p id="theme-result"></p>
+  </div>
+
+  <div class="settings">
+    <h2>Мои настройки</h2>
+
+    <label for="favorite-language">Любимый язык программирования</label>
+    <input type="text" id="favorite-language" placeholder="Например, JavaScript">
+
+    <button id="save-language">Сохранить</button>
+    <button id="load-language">Загрузить</button>
+    <button id="clear-language">Очистить</button>
+
+    <p id="settings-result"></p>
+  </div>
+
+</body>
+</html>

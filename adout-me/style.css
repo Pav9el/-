@@ -659,3 +659,5 @@ footer p {
     @media ( main-width: 48rem) {
       .project-hero { grid-template-columns: 1.2fr 1fr; }
     }
+
+    

@@ -96,7 +96,8 @@ feedbackForm.addEventListener('submit', function (event) {
     formResult.textContent = 'Ошибка: заполните имя и возраст.';
     formResult.style.color = 'red';
   } else {
-    formResult.textContent = `Спасибо, ${userName}! Данные проверены.`;
+    formResult.textContent = `Спасибо, ${userName} годиков ${userAge} ! Данные проверены.`;
     formResult.style.color = 'green';
+
   }
 });
