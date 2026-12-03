@@ -119,6 +119,8 @@ const groupInput = document.querySelector('#student-group');
 const saveGroupBtn = document.querySelector('#save-group');
 const showGroupBtn = document.querySelector('#show-group');
 const groupResult = document.querySelector('#group-result');
+const deletegroupBtn = document.querySelector('#delete-group');
+
 
 saveGroupBtn.addEventListener('click', function () {
   const group = groupInput.value.trim();
@@ -129,13 +131,13 @@ saveGroupBtn.addEventListener('click', function () {
     return;
   }
 
-  localStorage.setItem('studentGroup', group);
+  localStorage.setItem('student-group', group);
   groupResult.textContent = 'Группа сохранена';
   groupResult.className = 'success';
 });
 
 showGroupBtn.addEventListener('click', function () {
-  const group = localStorage.getItem('studentGroup');
+  const group = localStorage.getItem('student-group');
 
   if (group === null) {
     groupResult.textContent = 'Группа не сохранена';
@@ -145,6 +147,13 @@ showGroupBtn.addEventListener('click', function () {
     groupResult.className = 'success';
   }
 });
+
+deletegroupBtn.addEventListener('click', function () {
+  localStorage.removeItem('student-group');
+  groupInput.value = '';
+groupResult.textContent = 'Группа удалена';
+groupResult.className = 'message success'
+});  
 
 
 // =====================================
